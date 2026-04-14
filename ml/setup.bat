@@ -1,0 +1,9 @@
+@echo off
+echo Installing ML dependencies...
+pip install -r requirements.txt
+echo Training models...
+python models\train_models.py
+echo Starting ML server...
+python app.py
+pause
+

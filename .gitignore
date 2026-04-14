@@ -1,0 +1,37 @@
+# Dependencies
+backend/node_modules/
+ml/__pycache__/
+ml/*.pyc
+ml/.venv/
+ml/venv/
+
+# Env
+backend/.env
+*.env
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Builds
+dist/
+build/
+
+# Models/Uploads
+backend/uploads/
+ml/saved_models/
+saved_models/
+
+# DB
+*.db
+mongodb_*.log

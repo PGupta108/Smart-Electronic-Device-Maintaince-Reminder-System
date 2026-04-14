@@ -1,0 +1,48 @@
+body {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+}
+
+.card {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border: none;
+  border-radius: 15px;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.btn-primary {
+  border-radius: 25px;
+}
+
+.table th {
+  border-top: none;
+}
+
+.alert {
+  border-radius: 10px;
+  border-left: 4px solid;
+}
+
+.alert-danger {
+  border-left-color: #dc3545;
+}
+
+.alert-warning {
+  border-left-color: #ffc107;
+}
+
+.modal-content {
+  border-radius: 20px;
+}
+
+#predictionResults h6 {
+  margin-bottom: 1rem;
+}
+
+.badge {
+  font-size: 0.8em;
+}
