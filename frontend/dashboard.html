@@ -3,156 +3,250 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard - Electronic Maintenance Reminder System</title>
+  <title>Dashboard - Electronics Maintenance Reminder System</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">EMR System</a>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="fas fa-microchip me-2"></i>Electronics Maintenance Manager
+      </a>
       <div class="navbar-nav ms-auto">
-        <button class="btn btn-outline-light" id="logoutBtn">Logout</button>
+        <span class="nav-item me-3 text-light">
+          <i class="fas fa-user-circle me-1"></i><span id="userEmail">User</span>
+        </span>
+        <button class="btn btn-outline-light btn-sm" id="logoutBtn">
+          <i class="fas fa-sign-out-alt me-1"></i>Logout
+        </button>
       </div>
     </div>
   </nav>
 
-  <div class="container mt-4">
+  <div class="container-fluid py-4">
     <div id="dashboardContent" style="display:none">
+      <!-- Welcome Section -->
       <div class="row mb-4">
-        <div class="col-md-3">
-          <div class="card text-white bg-success">
-            <div class="card-body">
-              <h5 id="totalDevices">-</h5>
-              <small>Total Devices</small>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card text-white bg-info">
-            <div class="card-body">
-              <h5 id="activeWarranties">-</h5>
-              <small>Active Warranties</small>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card text-white bg-warning">
-            <div class="card-body">
-              <h5 id="upcomingServices">-</h5>
-              <small>Upcoming Services</small>
-            </div>
-          </div>
-        </div>
-        <div class="col-md-3">
-          <div class="card text-white bg-danger">
-            <div class="card-body">
-              <h5 id="totalSpend">-</h5>
-              <small>Total Spend</small>
-            </div>
-</div>
+        <div class="col-12">
+          <h2 class="mb-1"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</h2>
+          <p class="text-muted mb-0">Welcome back! Here's your maintenance overview.</p>
         </div>
       </div>
 
-      <!-- Spend Trends Chart (Quick Win Advanced) -->
-      <div class="card mb-4">
-        <div class="card-header">
-          <h5>Spend Trends (Last 6 Months)</h5>
+      <!-- Stats Cards -->
+      <div class="row mb-4 g-3">
+        <div class="col-md-3 col-sm-6">
+          <div class="card stats-card border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <p class="text-muted small mb-1">Total Devices</p>
+                  <h3 class="mb-0" id="totalDevices">-</h3>
+                </div>
+                <div class="icon-box bg-primary">
+                  <i class="fas fa-microchip text-white"></i>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="card-body p-0">
-          <canvas id="spendChart" height="100"></canvas>
+        <div class="col-md-3 col-sm-6">
+          <div class="card stats-card border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <p class="text-muted small mb-1">Active Warranties</p>
+                  <h3 class="mb-0" id="activeWarranties">-</h3>
+                </div>
+                <div class="icon-box bg-success">
+                  <i class="fas fa-shield-alt text-white"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card stats-card border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <p class="text-muted small mb-1">Upcoming Services</p>
+                  <h3 class="mb-0" id="upcomingServices">-</h3>
+                </div>
+                <div class="icon-box bg-warning">
+                  <i class="fas fa-tools text-white"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="card stats-card border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center justify-content-between">
+                <div>
+                  <p class="text-muted small mb-1">Total Spend</p>
+                  <h3 class="mb-0" id="totalSpend">-</h3>
+                </div>
+                <div class="icon-box bg-danger">
+                  <i class="fas fa-dollar-sign text-white"></i>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Alerts -->
-
-      <div class="card mb-4">
-        <div class="card-header d-flex justify-content-between">
-          <h5>Maintenance Alerts</h5>
-          <span id="alertCount" class="badge bg-danger">0</span>
+      <!-- Charts Row -->
+      <div class="row mb-4 g-3">
+        <div class="col-lg-8">
+          <!-- Spend Trends Chart -->
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-header bg-light border-bottom">
+              <h5 class="mb-0"><i class="fas fa-chart-line me-2 text-primary"></i>Maintenance Spend Trends (Last 6 Months)</h5>
+            </div>
+            <div class="card-body">
+              <canvas id="spendChart" height="80"></canvas>
+            </div>
+          </div>
         </div>
-        <div class="card-body">
-          <div id="alertsList"></div>
+
+        <!-- Status Box -->
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm h-100 bg-light">
+            <div class="card-header bg-light border-bottom">
+              <h5 class="mb-0"><i class="fas fa-info-circle me-2 text-info"></i>System Status</h5>
+            </div>
+            <div class="card-body">
+              <div class="status-item mb-3 pb-3 border-bottom">
+                <small class="text-muted d-block mb-1">Devices Status</small>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar bg-success" id="deviceProgress" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="status-item mb-3 pb-3 border-bottom">
+                <small class="text-muted d-block mb-1">Warranty Coverage</small>
+                <div class="progress" style="height: 6px;">
+                  <div class="progress-bar bg-success" id="warrantyProgress" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div class="status-item">
+                <small class="text-muted d-block">Last Updated</small>
+                <p class="mb-0 small"><i class="fas fa-clock me-1"></i><span id="lastUpdate">Just now</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts Section -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light border-bottom d-flex align-items-center justify-content-between">
+              <h5 class="mb-0"><i class="fas fa-bell me-2 text-warning"></i>Maintenance Alerts & Reminders</h5>
+              <span id="alertCount" class="badge bg-danger">0</span>
+            </div>
+            <div class="card-body">
+              <div id="alertsList"></div>
+            </div>
+          </div>
         </div>
       </div>
 
       <!-- Devices Table -->
-      <div class="card">
-        <div class="card-header">
-          <h5>Your Electronic Devices</h5>
-        </div>
-        <div class="card-header d-flex justify-content-between align-items-center">
-          <h5>Your Electronic Devices</h5>
-          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#deviceModal">
-            + Add Device
-          </button>
-        </div>
-        <div class="card-body">
-          <div class="table-responsive">
-            <table class="table table-hover">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Category</th>
-                  <th>Purchase Date</th>
-                  <th>Price</th>
-                  <th>Warranty Status</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="devicesTable">
-              </tbody>
-            </table>
+      <div class="row">
+        <div class="col-12">
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-light border-bottom d-flex justify-content-between align-items-center">
+              <h5 class="mb-0"><i class="fas fa-list me-2 text-primary"></i>Your Electronic Devices</h5>
+              <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#deviceModal">
+                <i class="fas fa-plus me-1"></i>Add Device
+              </button>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th><i class="fas fa-mobile-alt me-1"></i>Name</th>
+                      <th><i class="fas fa-tag me-1"></i>Category</th>
+                      <th><i class="fas fa-calendar me-1"></i>Purchase Date</th>
+                      <th><i class="fas fa-dollar-sign me-1"></i>Price</th>
+                      <th><i class="fas fa-certificate me-1"></i>Warranty</th>
+                      <th class="text-center">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="devicesTable">
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Add Device Modal -->
       <div class="modal fade" id="deviceModal" tabindex="-1">
-        <div class="modal-dialog">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title">Add New Device</h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-primary text-white border-0">
+              <h5 class="modal-title"><i class="fas fa-plus-circle me-2"></i>Add New Device</h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
               <form id="deviceForm">
-                <div class="mb-3">
-                  <label class="form-label">Name</label>
-                  <input type="text" class="form-control" id="deviceName" required>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Device Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="deviceName" placeholder="e.g., Samsung TV" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Brand <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="deviceBrand" placeholder="e.g., Samsung" required>
+                  </div>
                 </div>
-                <div class="mb-3">
-                  <label class="form-label">Brand</label>
-                  <input type="text" class="form-control" id="deviceBrand" required>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Model <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="deviceModel" placeholder="e.g., Q80R" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Category <span class="text-danger">*</span></label>
+                    <select class="form-select" id="deviceCategory" required>
+                      <option value="">Select Category</option>
+                      <option value="Smartphone">📱 Smartphone</option>
+                      <option value="Laptop">💻 Laptop</option>
+                      <option value="TV">📺 TV</option>
+                      <option value="AC">❄️ AC</option>
+                      <option value="Refrigerator">🧊 Refrigerator</option>
+                      <option value="Washing Machine">🌀 Washing Machine</option>
+                      <option value="Camera">📷 Camera</option>
+                      <option value="Tablet">📱 Tablet</option>
+                      <option value="Printer">🖨️ Printer</option>
+                      <option value="Other">📦 Other</option>
+                    </select>
+                  </div>
                 </div>
-                <div class="mb-3">
-                  <label class="form-label">Model</label>
-                  <input type="text" class="form-control" id="deviceModel" required>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Purchase Date <span class="text-danger">*</span></label>
+                    <input type="date" class="form-control" id="purchaseDate" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label">Price ($)</label>
+                    <input type="number" class="form-control" id="purchasePrice" placeholder="0.00" step="0.01">
+                  </div>
                 </div>
-                <div class="mb-3">
-                  <label class="form-label">Category</label>
-                  <select class="form-select" id="deviceCategory" required>
-                    <option value="Smartphone">Smartphone</option>
-                    <option value="Laptop">Laptop</option>
-                    <option value="TV">TV</option>
-                    <option value="AC">AC</option>
-                    <option value="Refrigerator">Refrigerator</option>
-                    <option value="Washing Machine">Washing Machine</option>
-                    <option value="Camera">Camera</option>
-                    <option value="Tablet">Tablet</option>
-                    <option value="Printer">Printer</option>
-                    <option value="Other">Other</option>
-                  </select>
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-primary flex-grow-1">
+                    <i class="fas fa-save me-1"></i>Add Device
+                  </button>
+                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
                 </div>
-                <div class="mb-3">
-                  <label class="form-label">Purchase Date</label>
-                  <input type="date" class="form-control" id="purchaseDate" required>
-                </div>
-                <div class="mb-3">
-                  <label class="form-label">Price ($)</label>
-                  <input type="number" class="form-control" id="purchasePrice">
-                </div>
-                <button type="submit" class="btn btn-primary">Add Device</button>
               </form>
             </div>
           </div>
@@ -161,15 +255,15 @@
 
       <!-- ML Prediction Modal -->
       <div class="modal fade" id="predictModal" tabindex="-1">
-        <div class="modal-dialog">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 class="modal-title">ML Prediction <span id="modalDeviceName"></span></h5>
-              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content border-0 shadow-lg">
+            <div class="modal-header bg-info text-white border-0">
+              <h5 class="modal-title"><i class="fas fa-brain me-2"></i>AI Prediction <span id="modalDeviceName"></span></h5>
+              <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body">
               <div id="predictionResults" class="alert alert-info">
-                Loading...
+                <i class="fas fa-spinner fa-spin me-2"></i>Loading prediction...
               </div>
             </div>
           </div>
@@ -178,13 +272,8 @@
     </div>
   </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
-
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

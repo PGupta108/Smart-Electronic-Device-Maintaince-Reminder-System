@@ -17,6 +17,7 @@ router.get('/', auth, async (req, res) => {
 
     const now = new Date();
     const next30 = new Date(); next30.setDate(next30.getDate() + 30);
+    const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
 
     const warrantyStats = {
       total: warranties.length,
@@ -37,15 +38,17 @@ router.get('/', auth, async (req, res) => {
       .filter(s => s.status === 'completed')
       .reduce((s, sv) => s + sv.cost, 0);
 
-    // Alerts: warranties expiring + services overdue/due soon
+    // Alerts: warranties expiring + services overdue/due soon/1 day before
     const alerts = [
       ...warranties
         .filter(w => w.daysRemaining >= 0 && w.daysRemaining <= 30)
         .map(w => ({
           type: 'warranty',
+          icon: '⚠️',
           message: `${w.device?.name} warranty expires in ${w.daysRemaining} days`,
           urgency: w.daysRemaining <= 7 ? 'high' : 'medium',
-          days: w.daysRemaining
+          days: w.daysRemaining,
+          date: w.expiryDate
         })),
       ...services
         .filter(s => {
@@ -54,11 +57,17 @@ router.get('/', auth, async (req, res) => {
         })
         .map(s => {
           const days = Math.floor((s.nextServiceDate - now) / (1000 * 60 * 60 * 24));
+          let icon = '🔔';
+          if (days <= 0) icon = '🚨';
+          else if (days === 1) icon = '⏰';
           return {
             type: 'service',
-            message: `${s.device?.name} service due ${days < 0 ? `${Math.abs(days)} days ago` : `in ${days} days`}`,
-            urgency: days <= 0 ? 'high' : 'medium',
-            days
+            icon,
+            message: `${s.device?.name} service due ${days < 0 ? `${Math.abs(days)} days ago` : days === 0 ? 'TODAY' : `in ${days} day${days > 1 ? 's' : ''}`}`,
+            urgency: days <= 0 ? 'high' : days === 1 ? 'medium' : 'low',
+            days,
+            date: s.nextServiceDate,
+            serviceId: s._id
           };
         })
     ].sort((a, b) => a.days - b.days);

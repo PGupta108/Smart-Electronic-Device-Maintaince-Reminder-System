@@ -14,7 +14,9 @@ const deviceSchema = new mongoose.Schema({
   qrCode: { type: String, default: '' },
   notes: { type: String, default: '' },
   isActive: { type: Boolean, default: true },
-  createdAt: { type: Date, default: Date.now }
+  createdAt: { type: Date, default: Date.now },
+  serviceDate: { type: Date },
+  cost: { type: Number }
 });
 
 module.exports = mongoose.model('Device', deviceSchema);
